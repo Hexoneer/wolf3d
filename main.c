@@ -63,7 +63,7 @@ int wolf3d(void)
 
 static void display_help(void)
 {
-    printf("\033[1mSCP-085\033[0m :\n");
+    printf("\033[1mSCP-084\033[0m :\n");
     printf("    \033[3mWolf3d\033[0m is a '3D' game engine based on "
         "\033[3mraycasting.\033[0m\n");
     printf("    By \033[1mKevin HUYNH\033[0m &"

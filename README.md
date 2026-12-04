@@ -1,4 +1,4 @@
-# SCP-085 (Wolf3D)
+# SCP-084 (Wolf3D)
 
 A [Wolfenstein 3D](https://en.wikipedia.org/wiki/Wolfenstein_3D)-style game built on a
 **raycasting** engine, written in **C** with the **CSFML** libraries.
