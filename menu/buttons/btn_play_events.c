@@ -1,0 +1,44 @@
+/*
+** File description:
+** btn_play_events
+*/
+
+#include "wolf3d.h"
+
+static void play_button_hovered(game_t *game)
+{
+    if (game->sprites->btn_play->int_rect->left !=
+        game->sprites->btn_play->int_rect->width &&
+        sfClock_getElapsedTime(game->settings_cooldown).microseconds
+            > 100000) {
+        if (game->settings->sfx_mute == false)
+            sfSound_play(game->sounds->button_hover);
+        game->sprites->btn_play->int_rect->left =
+            game->sprites->btn_play->int_rect->width;
+    }
+    if (sfMouse_isButtonPressed(sfMouseLeft) && sfClock_getElapsedTime(
+            game->settings_cooldown).microseconds > 500000) {
+        sfClock_restart(game->settings_cooldown);
+        if (sfSound_getStatus(game->sounds->button_click) != sfPlaying &&
+            game->settings->sfx_mute == false) {
+            sfSound_play(game->sounds->button_click);
+        }
+        game->precedent_scene = game->current_scene;
+        game->current_scene = GAME;
+        game->mouse->is_locked = true;
+    }
+}
+
+void check_play_button_events(game_t *game)
+{
+    if (is_cursor_above_sprite(game->sprites->btn_play->sprite,
+            game->render_window)) {
+        play_button_hovered(game);
+    } else {
+        game->sprites->btn_play->int_rect->left = 0;
+    }
+    sfSprite_setTextureRect(
+        game->sprites->btn_play->sprite,
+        *(game->sprites->btn_play->int_rect)
+    );
+}
